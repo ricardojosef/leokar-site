@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservar carro online | LeoKar Locadora de Veículos – Ponte Nova – MG</title>
+  <meta name="description" content="Faça sua reserva online na LeoKar: escolha as datas, veja os carros disponíveis em Ponte Nova – MG, envie sua CNH e garanta o veículo com 50% de sinal.">
+  <link rel="canonical" href="https://www.leokar.com.br/reserva.html">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="icon" type="image/png" href="assets/img/icon-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="page-booking">
+  <header class="bk-header">
+    <div class="container bk-header__inner">
+      <a href="index.html" aria-label="LeoKar – voltar ao início"><img src="assets/img/logo-white.png" alt="LeoKar Aluguel de Veículos" width="160" height="35"></a>
+      <a href="index.html" class="bk-header__back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Voltar ao site</a>
+      <p class="bk-header__help"><span>Precisa de ajuda?</span> <a href="#" data-wa="Olá! Estou fazendo uma reserva pelo site e tenho uma dúvida.">(31) 3798-0301</a></p>
+    </div>
+    <nav class="stepper" aria-label="Etapas da reserva">
+      <ol class="container">
+        <li data-go="1"><span class="n">1</span><span>Período</span><i class="bar"></i></li>
+        <li data-go="2"><span class="n">2</span><span>Veículo</span><i class="bar"></i></li>
+        <li data-go="3"><span class="n">3</span><span>Seus dados</span><i class="bar"></i></li>
+        <li data-go="4"><span class="n">4</span><span>Sinal e confirmação</span><i class="bar"></i></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main class="container bk" id="bk">
+    <div class="bk__panel">
+      <h1 class="sr-only" style="position:absolute;left:-9999px">Reserva online de carro em Ponte Nova – LeoKar</h1>
+
+      <!-- PASSO 1 -->
+      <section class="bk__step" data-step="1" aria-labelledby="t1">
+        <h2 class="bk__title" id="t1">Quando você precisa do carro?</h2>
+        <p class="bk__lead">Informe a retirada e a devolução. Cada diária equivale a 24 horas e inclui <b data-cfg="kmPorDiaria">200</b> km.</p>
+        <div class="card">
+          <p class="card__title"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Período da locação</p>
+          <div class="grid2">
+            <div class="grid3">
+              <label class="field"><span>Data de retirada</span><input type="date" id="f-ini" required></label>
+              <label class="field"><span>Horário</span><select id="f-hi"></select></label>
+            </div>
+            <div class="grid3">
+              <label class="field"><span>Data de devolução</span><input type="date" id="f-fim" required></label>
+              <label class="field"><span>Horário</span><select id="f-hf"></select></label>
+            </div>
+          </div>
+          <div class="quick" aria-label="Atalhos de período">
+            <button type="button" data-days="1">1 diária</button>
+            <button type="button" data-days="3">Fim de semana (3)</button>
+            <button type="button" data-days="7">1 semana</button>
+            <button type="button" data-days="15">15 dias</button>
+            <button type="button" data-days="30">1 mês</button>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card__title"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Local de retirada e devolução</p>
+          <div class="loc">
+            <svg class="i" aria-hidden="true"><use href="#i-home"/></svg>
+            <div><strong>Loja LeoKar · Centro</strong><span>Av. Dr. Artur Bernardes, 338 – Centro, Ponte Nova – MG · <span data-cfg="horarioAbertura">08:00</span> às <span data-cfg="horarioFechamento">18:00</span></span></div>
+          </div>
+        </div>
+        <div class="bk__nav">
+          <span></span>
+          <button class="btn btn--dark" data-next>Ver carros disponíveis <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </section>
+
+      <!-- PASSO 2 -->
+      <section class="bk__step" data-step="2" aria-labelledby="t2">
+        <h2 class="bk__title" id="t2">Escolha o seu carro</h2>
+        <p class="bk__lead" id="avail-lead">Carros disponíveis para o período selecionado.</p>
+        <div class="vfilters filters" role="tablist" aria-label="Filtrar por categoria">
+          <button class="chip is-active" data-vf="all">Todos</button>
+          <button class="chip" data-vf="hatch">Hatch</button>
+          <button class="chip" data-vf="sedan">Sedã</button>
+          <button class="chip" data-vf="picape">Picape</button>
+          <button class="chip" data-vf="familia">7 lugares</button>
+        </div>
+        <div class="vlist" id="vlist" role="radiogroup" aria-label="Veículos"></div>
+        <div class="bk__nav">
+          <button class="btn btn--outline" data-prev><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Voltar</button>
+          <button class="btn btn--dark" data-next id="next2" disabled>Continuar <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </section>
+
+      <!-- PASSO 3 -->
+      <section class="bk__step" data-step="3" aria-labelledby="t3">
+        <h2 class="bk__title" id="t3">Seus dados</h2>
+        <p class="bk__lead">Usamos estes dados para o cadastro do condutor e a consulta ao CPF. Seus dados ficam protegidos e não são compartilhados.</p>
+        <form id="form-dados" novalidate>
+          <div class="card">
+            <p class="card__title"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> Condutor principal</p>
+            <div class="grid2">
+              <label class="field field--full"><span>Nome completo</span><input name="nome" autocomplete="name" required placeholder="Como está na CNH"><small></small></label>
+              <label class="field"><span>CPF</span><input name="cpf" inputmode="numeric" required placeholder="000.000.000-00" data-mask="cpf"><small></small></label>
+              <label class="field"><span>Data de nascimento</span><input name="nasc" type="date" required><small>É preciso ter mais de <b data-cfg="idadeMinima">22</b> anos.</small></label>
+              <label class="field"><span>WhatsApp</span><input name="telefone" inputmode="tel" autocomplete="tel" required placeholder="(31) 90000-0000" data-mask="tel"><small></small></label>
+              <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required placeholder="voce@email.com"><small></small></label>
+            </div>
+          </div>
+          <div class="card">
+            <p class="card__title"><svg class="i" aria-hidden="true"><use href="#i-id"/></svg> Carteira de motorista (CNH)</p>
+            <div class="grid2">
+              <label class="field"><span>Número de registro da CNH</span><input name="cnh" inputmode="numeric" required placeholder="00000000000"><small></small></label>
+              <label class="field"><span>Validade</span><input name="cnhVal" type="date" required><small></small></label>
+              <div class="field field--full">
+                <label class="drop" id="drop">
+                  <input type="file" name="cnhFoto" accept="image/*,.pdf" aria-label="Enviar foto da CNH">
+                  <span class="drop__icon"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span>
+                  <div><strong id="drop-t">Envie uma foto da sua CNH</strong><span id="drop-s">Arraste o arquivo ou clique para escolher · JPG, PNG ou PDF</span></div>
+                  <img class="drop__preview" id="drop-img" alt="Prévia da CNH">
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <label class="check"><input type="checkbox" name="aceite" required> <span>Li e concordo com as <a href="index.html#condicoes" target="_blank">condições de locação</a>: caução de <b data-cfg="caucao" data-fmt="brl">R$ 1.500</b> na retirada, <b data-cfg="kmPorDiaria">200</b> km por diária, devolução com tanque cheio e carro limpo.</span></label>
+          </div>
+        </form>
+        <div class="bk__nav">
+          <button class="btn btn--outline" data-prev><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Voltar</button>
+          <button class="btn btn--dark" data-next>Ir para o pagamento <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </section>
+
+      <!-- PASSO 4 -->
+      <section class="bk__step" data-step="4" aria-labelledby="t4">
+        <h2 class="bk__title" id="t4">Garanta sua reserva</h2>
+        <p class="bk__lead">Pague o sinal de <b><span data-cfg="sinalPercentual">50</span>%</b> agora. O carro fica bloqueado só para você nas datas escolhidas.</p>
+        <div class="card">
+          <p class="card__title"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg> Forma de pagamento do sinal</p>
+          <div class="pay">
+            <label><input type="radio" name="pay" value="pix" checked><svg class="i" aria-hidden="true"><use href="#i-pix"/></svg><div><strong>Pix</strong><span>Aprovação imediata</span></div></label>
+            <label><input type="radio" name="pay" value="card"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg><div><strong>Cartão de crédito</strong><span>Visa, Master, Elo</span></div></label>
+          </div>
+          <div class="pix" id="pay-pix">
+            <svg viewBox="0 0 29 29" id="qr" aria-label="QR Code Pix ilustrativo" role="img"></svg>
+            <div>
+              <strong>Escaneie o QR Code no app do seu banco</strong>
+              <p class="bk__lead" style="margin:6px 0 0">Valor do sinal: <b id="pix-val">R$ 0</b>. O código expira em 30 minutos.</p>
+              <div class="pix__code"><input id="pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136leokar-demo-chave-pix5204000053039865802BR5913LEOKAR LOCADORA6010PONTE NOVA"><button type="button" class="btn btn--dark btn--sm" id="copy-pix">Copiar</button></div>
+            </div>
+          </div>
+          <div class="cardpay" id="pay-card">
+            <div class="grid2">
+              <label class="field field--full"><span>Número do cartão</span><input inputmode="numeric" placeholder="0000 0000 0000 0000" data-mask="card"></label>
+              <label class="field"><span>Validade</span><input placeholder="MM/AA" data-mask="exp"></label>
+              <label class="field"><span>CVV</span><input inputmode="numeric" placeholder="000" maxlength="4"></label>
+              <label class="field field--full"><span>Nome impresso no cartão</span><input placeholder="NOME COMO NO CARTÃO"></label>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="policy"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+            <p><b>Política de cancelamento:</b> se você desistir sem avisar com pelo menos <b><span data-cfg="antecedenciaCancelamento">48</span> horas</b> de antecedência, o sinal não é reembolsado, porque o carro ficou reservado exclusivamente para você. Os outros 50% e a caução de <b data-cfg="caucao" data-fmt="brl">R$ 1.500</b> são pagos na retirada.</p>
+          </div>
+        </div>
+        <div class="bk__nav">
+          <button class="btn btn--outline" data-prev><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> Voltar</button>
+          <button class="btn btn--dark" id="confirm">Confirmar reserva · <span id="confirm-val">R$ 0</span></button>
+        </div>
+      </section>
+
+      <!-- SUCESSO -->
+      <section class="bk__step" data-step="5" aria-live="polite">
+        <div class="done">
+          <div class="done__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2>Reserva recebida!</h2>
+          <p>Obrigado por escolher a LeoKar. Assim que o sinal for confirmado, você recebe a confirmação pelo WhatsApp.</p>
+          <div class="done__code">Código da reserva: <span id="done-code">LK-0000</span></div>
+          <div class="done__actions">
+            <a class="btn btn--dark" id="done-wa" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Enviar comprovante no WhatsApp</a>
+            <a class="btn btn--outline" href="index.html">Voltar ao site</a>
+          </div>
+          <ul class="done__list">
+            <li><svg class="i" aria-hidden="true"><use href="#i-id"/></svg><span>Leve a <b>CNH original</b> no dia da retirada.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg><span>Na retirada: <b>restante das diárias</b> + <b>caução de <span data-cfg="caucao" data-fmt="brl">R$ 1.500</span></b>, que volta para você no final.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg><span>O carro sai com o tanque cheio e deve voltar com o tanque cheio e limpo.</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- RESUMO -->
+    <aside class="summary" id="summary" aria-label="Resumo da reserva">
+      <div class="summary__media" id="sum-media"><div class="empty"><img src="assets/img/icon-white.png" alt="">Escolha um veículo</div></div>
+      <div class="summary__body">
+        <p class="summary__car" id="sum-car">Sua reserva</p>
+        <p class="summary__sub" id="sum-sub">Loja LeoKar · Centro, Ponte Nova</p>
+        <div class="summary__period">
+          <div><small>Retirada</small><strong id="sum-ini">—</strong></div>
+          <span class="arrow">→</span>
+          <div><small>Devolução</small><strong id="sum-fim">—</strong></div>
+        </div>
+        <ul class="summary__rows">
+          <li><span id="sum-dias-l">Diárias</span><b id="sum-bruto">—</b></li>
+          <li><span>Quilometragem incluída</span><b id="sum-km">—</b></li>
+          <li><span>Caução (devolvida no final)</span><b id="sum-caucao">—</b></li>
+        </ul>
+        <div class="summary__total"><span>Total das diárias</span><strong id="sum-total">R$ 0</strong></div>
+        <div class="summary__now"><span>Sinal agora (<span data-cfg="sinalPercentual">50</span>%)</span><strong id="sum-sinal">R$ 0</strong></div>
+        <p class="summary__note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>O restante, <b id="sum-rest">R$ 0</b>, é pago na retirada do veículo.</span></p>
+        <p class="summary__long" id="sum-long">Reserva longa? <a href="#" data-wa="Olá! Estou reservando por vários dias e gostaria de um valor especial.">Peça um valor especial no WhatsApp</a>.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/reserva.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeoKar Locadora de Veículos | Reserve seu carro online em Ponte Nova – MG</title>
+  <meta name="description" content="Reserve online seu carro na LeoKar, locadora de veículos em Ponte Nova – MG. Veja a disponibilidade em tempo real, compare modelos e garanta seu carro com 50% de sinal.">
+  <meta name="keywords" content="locadora de veículos Ponte Nova, aluguel de carro Ponte Nova MG, reservar carro online, alugar carro automático, aluguel de Spin 7 lugares, aluguel de picape Saveiro">
+  <link rel="canonical" href="https://www.leokar.com.br/">
+  <meta name="theme-color" content="#0c0c0d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="LeoKar – Reserve seu carro online em Ponte Nova – MG">
+  <meta property="og:description" content="Escolha as datas, veja os carros disponíveis e reserve em poucos minutos.">
+  <meta property="og:image" content="assets/img/onix-plus.webp">
+  <link rel="icon" type="image/png" href="assets/img/icon-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    "name": "LeoKar Locadora de Veículos",
+    "url": "https://www.leokar.com.br/",
+    "telephone": "+55-31-3798-0301",
+    "image": "assets/img/onix-plus.webp",
+    "logo": "assets/img/logo-black.png",
+    "priceRange": "$$",
+    "address": { "@type": "PostalAddress", "streetAddress": "Av. Dr. Artur Bernardes, 338 – Centro", "addressLocality": "Ponte Nova", "addressRegion": "MG", "postalCode": "35430-024", "addressCountry": "BR" },
+    "potentialAction": { "@type": "ReserveAction", "target": "https://www.leokar.com.br/reserva.html" },
+    "sameAs": ["https://www.instagram.com/leokaralugueldeveiculos/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#buscar">Pular para a reserva</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="header__logo" aria-label="LeoKar – início">
+        <img src="assets/img/logo-white.png" alt="LeoKar Aluguel de Veículos" width="180" height="39">
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#frota">Frota</a>
+        <a href="#como-reservar">Como reservar</a>
+        <a href="#condicoes">Condições</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn--light btn--sm header__cta" href="reserva.html">Reservar online</a>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + BUSCA -->
+    <section class="hero hero--booking">
+      <div class="hero__lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-hero>Locadora de veículos em Ponte Nova – MG</p>
+          <h1 class="hero__title" data-split>Seu carro reservado <em>em poucos cliques.</em></h1>
+          <p class="hero__lead" data-hero>Escolha as datas, veja na hora quais carros estão livres e garanta o seu com 50% de sinal. Sem fila e sem surpresa no valor.</p>
+        </div>
+        <div class="hero__media">
+          <figure class="hero__frame">
+            <img src="assets/img/onix-plus.webp" alt="Chevrolet Ônix Plus automático 2024 disponível para aluguel na LeoKar" width="640" height="480" fetchpriority="high">
+          </figure>
+          <div class="hero__badge">
+            <img src="assets/img/icon-white.png" alt="" width="28" height="28">
+            <div><strong>Ônix Plus 2024</strong><span>Sedã automático · a partir de <b data-price="onix-plus">R$ 219</b>/dia</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <form class="search" id="buscar" action="reserva.html" method="get" data-hero-search aria-label="Buscar carros disponíveis">
+          <div class="search__field">
+            <label for="s-ini"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Retirada</label>
+            <div class="search__pair">
+              <input type="date" id="s-ini" name="ini" required>
+              <select name="hi" aria-label="Horário de retirada" id="s-hi"></select>
+            </div>
+          </div>
+          <div class="search__field">
+            <label for="s-fim"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Devolução</label>
+            <div class="search__pair">
+              <input type="date" id="s-fim" name="fim" required>
+              <select name="hf" aria-label="Horário de devolução" id="s-hf"></select>
+            </div>
+          </div>
+          <div class="search__field">
+            <label for="s-cat"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg> Categoria</label>
+            <select id="s-cat" name="cat">
+              <option value="all">Todas as categorias</option>
+              <option value="hatch">Hatch</option>
+              <option value="sedan">Sedã</option>
+              <option value="picape">Picape</option>
+              <option value="familia">7 lugares</option>
+            </select>
+          </div>
+          <div class="search__meta" aria-live="polite"><strong id="s-dias">—</strong><span>diárias</span></div>
+          <button class="btn btn--dark search__btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> Ver carros disponíveis</button>
+          <p class="search__pickup"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> Retirada e devolução na loja: Av. Dr. Artur Bernardes, 338 – Centro, Ponte Nova</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="perks">
+      <div class="container perks__grid">
+        <div class="perk" data-stagger><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><div><strong>Reserva em 3 minutos</strong><span>Sem precisar ligar</span></div></div>
+        <div class="perk" data-stagger><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg><div><strong>Tanque cheio</strong><span>Sai pronto para rodar</span></div></div>
+        <div class="perk" data-stagger><svg class="i" aria-hidden="true"><use href="#i-road"/></svg><div><strong>200 km por diária</strong><span>Incluídos no valor</span></div></div>
+        <div class="perk" data-stagger><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Caução devolvida</strong><span>Na entrega sem avarias</span></div></div>
+      </div>
+    </section>
+
+    <!-- FROTA -->
+    <section class="section section--paper" id="frota">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal>Frota LeoKar</p>
+            <h2 class="section__title" data-reveal>Carros para alugar em Ponte Nova</h2>
+          </div>
+          <p class="section__lead" data-reveal>Hatches econômicos, sedãs com porta-malas grande, picapes para o trabalho e a Spin de 7 lugares para a família. Todos revisados e com o valor da diária às claras.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrar por categoria" data-reveal>
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button class="chip" data-filter="hatch" role="tab" aria-selected="false">Hatch</button>
+          <button class="chip" data-filter="sedan" role="tab" aria-selected="false">Sedã</button>
+          <button class="chip" data-filter="picape" role="tab" aria-selected="false">Picape</button>
+          <button class="chip" data-filter="familia" role="tab" aria-selected="false">7 lugares</button>
+        </div>
+        <div class="fleet" id="fleet"></div>
+        <p class="fleet__note">Os valores são por diária, a partir de. <strong>Vai ficar 7 dias ou mais? Fale com a gente para um valor especial.</strong></p>
+      </div>
+    </section>
+
+    <!-- COMO RESERVAR -->
+    <section class="section section--dark" id="como-reservar">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow" data-reveal>Reserva online</p>
+            <h2 class="section__title" data-reveal>Como reservar seu carro na LeoKar</h2>
+          </div>
+          <p class="section__lead" data-reveal>Você faz tudo pelo site e a nossa equipe confirma pelo WhatsApp. Na retirada, é só conferir o carro e sair dirigindo.</p>
+        </div>
+        <ol class="steps">
+          <li class="step" data-stagger><span class="step__n">01</span><h3>Escolha as datas</h3><p>Informe a retirada e a devolução e veja na hora os carros livres no período.</p></li>
+          <li class="step" data-stagger><span class="step__n">02</span><h3>Selecione o carro</h3><p>Compare modelos e veja o valor total, com a quilometragem incluída.</p></li>
+          <li class="step" data-stagger><span class="step__n">03</span><h3>Envie seus dados</h3><p>Preencha o cadastro e anexe a foto da CNH. A consulta ao CPF é simples e rápida.</p></li>
+          <li class="step" data-stagger><span class="step__n">04</span><h3>Pague o sinal</h3><p>Pague 50% das diárias por Pix ou cartão. O restante e a caução ficam para a retirada.</p></li>
+        </ol>
+        <div class="steps__cta" data-reveal>
+          <a class="btn btn--light" href="reserva.html">Começar minha reserva <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONDIÇÕES -->
+    <section class="section section--paper" id="condicoes">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal>Regras claras</p>
+            <h2 class="section__title" data-reveal>Condições de locação</h2>
+          </div>
+          <p class="section__lead" data-reveal>Transparência do começo ao fim. Estas condições valem para todas as reservas feitas no site ou pelo WhatsApp.</p>
+        </div>
+        <div class="rules">
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-id"/></svg><h3>Idade e CNH</h3><p>Mais de <strong data-cfg="idadeMinima">22</strong> anos e CNH válida. Pedimos uma foto da CNH no cadastro.</p></article>
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-shield"/></svg><h3>Consulta de CPF</h3><p>Uma consulta simples ao CPF, com segurança e tranquilidade para os dois lados.</p></article>
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-wallet"/></svg><h3>Caução</h3><p><strong data-cfg="caucao" data-fmt="brl">R$ 1.500</strong> na retirada, devolvidos integralmente se o carro voltar sem avarias.</p></article>
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-road"/></svg><h3>Quilometragem</h3><p><strong data-cfg="kmPorDiaria">200</strong> km por diária. O excedente custa <strong data-cfg="valorKmExcedente" data-fmt="brl2">R$ 0,50</strong> por km.</p></article>
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-fuel"/></svg><h3>Abastecimento</h3><p>O carro sai com o tanque cheio e volta com o tanque cheio.</p></article>
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-drop"/></svg><h3>Limpeza</h3><p>Devolva o carro limpo. Se ele voltar sujo, cobramos uma taxa de lavagem de <strong data-cfg="taxaLavagem" data-fmt="brl">R$ 50</strong>.</p></article>
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-calendar"/></svg><h3>Sinal da reserva</h3><p>Garanta o carro pagando <strong><span data-cfg="sinalPercentual">50</span>%</strong> do total das diárias.</p></article>
+          <article class="rule" data-stagger><svg class="rule__i" aria-hidden="true"><use href="#i-clock"/></svg><h3>Cancelamento</h3><p>Avise com <strong><span data-cfg="antecedenciaCancelamento">48</span> h</strong> de antecedência. Sem esse aviso o sinal não é reembolsado.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <div class="cta-band__media" data-reveal>
+          <img src="assets/img/saveiro-cabine-dupla.webp" alt="Picape Volkswagen Saveiro da LeoKar para locação de longa duração" width="640" height="480" loading="lazy">
+        </div>
+        <div class="cta-band__copy">
+          <p class="eyebrow" data-reveal>Empresas e longa duração</p>
+          <h2 data-reveal>Locação mensal com valor especial para você ou sua empresa.</h2>
+          <p data-reveal>Para obras, equipes de campo, viagens longas ou enquanto o seu carro está na oficina, montamos uma proposta sob medida para o período que você precisa.</p>
+          <a class="btn btn--light" href="#" data-wa="Olá! Gostaria de um orçamento para locação de longa duração." data-reveal>
+            <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Solicitar proposta
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--paper" id="duvidas">
+      <div class="container faq">
+        <div class="faq__head">
+          <p class="eyebrow eyebrow--dark" data-reveal>Dúvidas</p>
+          <h2 class="section__title" data-reveal>Perguntas frequentes sobre a reserva</h2>
+          <p class="section__lead" data-reveal>Ficou alguma dúvida? O atendimento da LeoKar responde pelo WhatsApp.</p>
+          <a class="btn btn--dark" href="#" data-wa="Olá! Tenho uma dúvida sobre a reserva." data-reveal><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Falar com a LeoKar</a>
+        </div>
+        <div class="faq__list">
+          <details class="qa" data-stagger><summary>A reserva online já garante o carro?</summary><p>Sim. Depois que o sinal de 50% é confirmado, o carro fica reservado exclusivamente para você nas datas escolhidas. Nossa equipe envia a confirmação pelo WhatsApp.</p></details>
+          <details class="qa" data-stagger><summary>Quais documentos preciso apresentar?</summary><p>CNH válida e CPF. Você precisa ter mais de 22 anos. A foto da CNH é anexada durante a reserva, e a consulta ao CPF é feita pela nossa equipe.</p></details>
+          <details class="qa" data-stagger><summary>Quando pago o restante e a caução?</summary><p>Os outros 50% das diárias e a caução de R$ 1.500 são pagos na retirada. A caução volta integralmente no final, se o carro for devolvido nas mesmas condições.</p></details>
+          <details class="qa" data-stagger><summary>Posso cancelar a reserva?</summary><p>Pode. Avise com pelo menos 48 horas de antecedência. Sem esse aviso o sinal não é reembolsado, porque o carro ficou bloqueado só para você.</p></details>
+          <details class="qa" data-stagger><summary>E se eu rodar mais de 200 km por dia?</summary><p>Cada diária inclui 200 km. O que passar disso é cobrado na devolução, a R$ 0,50 por km.</p></details>
+          <details class="qa" data-stagger><summary>Vocês alugam carro automático?</summary><p>Sim. O Ônix Plus sedã 2024 e a Spin de 7 lugares têm câmbio automático.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section section--dark contact" id="contato">
+      <div class="container contact__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Contato</p>
+          <h2 class="section__title" data-reveal>Retire seu carro no Centro de Ponte Nova</h2>
+          <ul class="contact__list">
+            <li data-stagger><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><div><span>Endereço</span><address>Av. Dr. Artur Bernardes, 338 – Centro<br>Ponte Nova – MG, 35430-024</address></div></li>
+            <li data-stagger><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><div><span>WhatsApp e telefone</span><a href="#" data-wa="Olá! Vim pelo site da LeoKar.">(31) 3798-0301</a></div></li>
+            <li data-stagger><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg><div><span>Instagram</span><a href="https://www.instagram.com/leokaralugueldeveiculos/" target="_blank" rel="noopener">@leokaralugueldeveiculos</a></div></li>
+          </ul>
+          <div class="contact__actions" data-reveal>
+            <a class="btn btn--light" href="reserva.html">Reservar online</a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Dr.+Artur+Bernardes,+338+-+Centro,+Ponte+Nova+-+MG" target="_blank" rel="noopener">Como chegar ↗</a>
+          </div>
+        </div>
+        <div class="contact__map" data-reveal>
+          <iframe title="Mapa da LeoKar em Ponte Nova" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Dr.+Artur+Bernardes,+338+-+Centro,+Ponte+Nova+-+MG,+35430-024&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img src="assets/img/logo-white.png" alt="LeoKar Aluguel de Veículos" width="160" height="35" loading="lazy">
+      <p>LeoKar Locadora de Veículos · Aluguel de carros em Ponte Nova – MG<br>Av. Dr. Artur Bernardes, 338 – Centro · (31) 3798-0301</p>
+      <p class="footer__small">© <span id="year"></span> LeoKar. Todos os direitos reservados. <a class="footer__admin" href="admin/index.html">Área administrativa</a></p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-wa="Olá! Vim pelo site e gostaria de alugar um carro." aria-label="Falar com a LeoKar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

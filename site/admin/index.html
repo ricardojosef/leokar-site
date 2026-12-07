@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de gestão | LeoKar</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="icon" type="image/png" href="../assets/img/icon-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="side" id="side">
+      <a class="side__logo" href="#visao-geral"><img src="../assets/img/logo-white.png" alt="LeoKar" width="150" height="33"></a>
+      <nav class="side__nav" aria-label="Painel">
+        <p class="side__label">Gestão</p>
+        <a href="#visao-geral" data-route="visao-geral"><svg class="i"><use href="#i-chart"/></svg>Visão geral</a>
+        <a href="#reservas" data-route="reservas"><svg class="i"><use href="#i-list"/></svg>Reservas <span class="side__badge" id="badge-pend">0</span></a>
+        <a href="#agenda" data-route="agenda"><svg class="i"><use href="#i-calendar"/></svg>Agenda da frota</a>
+        <a href="#frota" data-route="frota"><svg class="i"><use href="#i-car"/></svg>Frota</a>
+        <a href="#clientes" data-route="clientes"><svg class="i"><use href="#i-users"/></svg>Clientes</a>
+        <p class="side__label">Sistema</p>
+        <a href="#configuracoes" data-route="configuracoes"><svg class="i"><use href="#i-cog"/></svg>Regras e configurações</a>
+        <a href="../index.html" target="_blank"><svg class="i"><use href="#i-ext"/></svg>Ver site</a>
+      </nav>
+      <div class="side__user">
+        <span class="avatar">LK</span>
+        <div><strong>Equipe LeoKar</strong><span>Administrador</span></div>
+        <a href="../index.html" class="side__out" aria-label="Sair"><svg class="i"><use href="#i-out"/></svg></a>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <div class="main">
+      <header class="top">
+        <button class="top__menu" id="menu" aria-label="Abrir menu"><svg class="i"><use href="#i-menu"/></svg></button>
+        <div>
+          <p class="top__crumb" id="crumb">Painel</p>
+          <h1 class="top__title" id="title">Visão geral</h1>
+        </div>
+        <label class="top__search"><svg class="i"><use href="#i-search"/></svg><input id="global-search" placeholder="Buscar reserva, cliente ou placa…" aria-label="Buscar"></label>
+        <span class="demo-pill" title="Os dados deste painel são fictícios, para demonstração.">Dados de demonstração</span>
+        <button class="icon-btn" aria-label="Notificações" id="bell"><svg class="i"><use href="#i-bell"/></svg><span class="dot"></span></button>
+        <button class="btn btn--dark" id="new-res"><svg class="i"><use href="#i-plus"/></svg><span>Nova reserva</span></button>
+      </header>
+
+      <!-- VISÃO GERAL -->
+      <section class="view" data-view="visao-geral">
+        <p class="hello" id="hello">Bom dia, equipe LeoKar.</p>
+        <div class="kpis" id="kpis"></div>
+        <div class="grid-2">
+          <article class="panel">
+            <header class="panel__head">
+              <div><h2>Receita das locações</h2><p>Valor total das diárias por mês de retirada, últimos 6 meses</p></div>
+            </header>
+            <div class="chart" id="chart-rev"></div>
+            <details class="tableview"><summary>Ver dados em tabela</summary><table id="tbl-rev"></table></details>
+          </article>
+          <article class="panel">
+            <header class="panel__head">
+              <div><h2>Ocupação por veículo</h2><p>Dias reservados nos próximos 30 dias</p></div>
+            </header>
+            <div class="hbars" id="chart-occ"></div>
+          </article>
+        </div>
+        <div class="grid-3">
+          <article class="panel">
+            <header class="panel__head"><div><h2>Retiradas</h2><p>Próximos 3 dias</p></div></header>
+            <ul class="agenda-list" id="list-out"></ul>
+          </article>
+          <article class="panel">
+            <header class="panel__head"><div><h2>Devoluções</h2><p>Próximos 3 dias</p></div></header>
+            <ul class="agenda-list" id="list-in"></ul>
+          </article>
+          <article class="panel">
+            <header class="panel__head"><div><h2>Pendências</h2><p>Precisam da sua atenção</p></div></header>
+            <ul class="todo" id="list-todo"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- RESERVAS -->
+      <section class="view" data-view="reservas">
+        <div class="toolbar">
+          <div class="seg" id="status-filter"></div>
+          <label class="field-inline"><svg class="i"><use href="#i-search"/></svg><input id="res-search" placeholder="Buscar por nome, código ou carro"></label>
+        </div>
+        <article class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="table" id="res-table">
+              <thead><tr><th>Código</th><th>Cliente</th><th>Veículo</th><th>Retirada</th><th>Devolução</th><th class="num">Total</th><th>Sinal</th><th>Status</th><th>Origem</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="res-empty" hidden>Nenhuma reserva encontrada com esses filtros.</p>
+        </article>
+      </section>
+
+      <!-- AGENDA -->
+      <section class="view" data-view="agenda">
+        <article class="panel panel--flush">
+          <header class="panel__head panel__head--pad">
+            <div><h2>Agenda da frota</h2><p>Reservas por veículo nas próximas 3 semanas. Passe o mouse ou toque para ver os detalhes.</p></div>
+            <div class="legend" id="gantt-legend"></div>
+          </header>
+          <div class="gantt-wrap"><div class="gantt" id="gantt"></div></div>
+        </article>
+      </section>
+
+      <!-- FROTA -->
+      <section class="view" data-view="frota">
+        <div class="fleet-grid" id="fleet-grid"></div>
+      </section>
+
+      <!-- CLIENTES -->
+      <section class="view" data-view="clientes">
+        <article class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="table" id="cli-table">
+              <thead><tr><th>Cliente</th><th>WhatsApp</th><th class="num">Locações</th><th class="num">Total movimentado</th><th>CNH</th><th>Consulta CPF</th><th>Última locação</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- CONFIGURAÇÕES -->
+      <section class="view" data-view="configuracoes">
+        <form class="settings" id="settings">
+          <article class="panel">
+            <header class="panel__head"><div><h2>Regras de locação</h2><p>Estes valores aparecem automaticamente no site e entram no cálculo das reservas.</p></div></header>
+            <div class="form-grid">
+              <label class="f"><span>Idade mínima do condutor</span><div class="f__in"><input type="number" name="idadeMinima" min="18"><em>anos</em></div></label>
+              <label class="f"><span>Caução</span><div class="f__in"><em>R$</em><input type="number" name="caucao" step="50"></div></label>
+              <label class="f"><span>Quilometragem por diária</span><div class="f__in"><input type="number" name="kmPorDiaria" step="10"><em>km</em></div></label>
+              <label class="f"><span>Valor do km excedente</span><div class="f__in"><em>R$</em><input type="number" name="valorKmExcedente" step="0.05"></div></label>
+              <label class="f"><span>Taxa de lavagem</span><div class="f__in"><em>R$</em><input type="number" name="taxaLavagem" step="5"></div></label>
+              <label class="f"><span>Sinal da reserva</span><div class="f__in"><input type="number" name="sinalPercentual" min="0" max="100"><em>%</em></div></label>
+              <label class="f"><span>Aviso mínimo para cancelar</span><div class="f__in"><input type="number" name="antecedenciaCancelamento"><em>horas</em></div></label>
+              <label class="f"><span>Horário de atendimento</span><div class="f__in f__in--2"><input type="time" name="horarioAbertura"><em>às</em><input type="time" name="horarioFechamento"></div></label>
+            </div>
+          </article>
+          <article class="panel">
+            <header class="panel__head"><div><h2>Mensagem de boas-vindas no WhatsApp</h2><p>Texto enviado ao cliente quando a reserva é confirmada.</p></div></header>
+            <textarea class="textarea" rows="7" id="welcome">Olá! 😊 Muito obrigado por escolher a LeoKar Locadora de Veículos. Sua reserva está confirmada. Lembre-se de trazer a CNH original no dia da retirada. Será um prazer atender você! 🚗</textarea>
+          </article>
+          <div class="settings__bar">
+            <button type="button" class="btn btn--ghost" id="reset-demo">Restaurar dados de demonstração</button>
+            <button type="submit" class="btn btn--dark"><svg class="i"><use href="#i-check"/></svg>Salvar alterações</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- DRAWER -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Detalhes da reserva" aria-hidden="true"></aside>
+
+  <!-- MODAL NOVA RESERVA -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-t" hidden>
+    <form class="modal__box" id="modal-form">
+      <header><h2 id="modal-t">Nova reserva manual</h2><button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></header>
+      <p class="muted">Para reservas fechadas por telefone ou WhatsApp.</p>
+      <div class="form-grid">
+        <label class="f f--full"><span>Nome do cliente</span><input name="nome" required placeholder="Nome completo"></label>
+        <label class="f"><span>WhatsApp</span><input name="telefone" required placeholder="(31) 90000-0000"></label>
+        <label class="f"><span>Veículo</span><select name="carro" id="modal-car"></select></label>
+        <label class="f"><span>Retirada</span><input type="datetime-local" name="ini" required></label>
+        <label class="f"><span>Devolução</span><input type="datetime-local" name="fim" required></label>
+        <label class="f"><span>Valor da diária (negociado)</span><div class="f__in"><em>R$</em><input type="number" name="diaria" id="modal-diaria"></div></label>
+        <label class="f"><span>Status</span><select name="status"><option value="pendente">Aguardando sinal</option><option value="confirmada">Confirmada</option></select></label>
+      </div>
+      <p class="modal__quote" id="modal-quote"></p>
+      <footer><button type="button" class="btn btn--ghost" data-close>Cancelar</button><button class="btn btn--dark" type="submit">Criar reserva</button></footer>
+    </form>
+  </div>
+
+  <div class="tooltip" id="tip" role="tooltip"></div>
+  <div class="toast" id="toast" role="status"><svg class="i"><use href="#i-check"/></svg><span></span></div>
+
+  <script src="../js/icons.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
